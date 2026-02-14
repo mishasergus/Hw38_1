@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My demo web</title>
+</head>
+<body>
+    <h2>Enter your power:</h2>
+    <input id = "power" type = "text" placeholder="Your power">
+
+    <h2>Enter your model:</h2>
+    <input id = "model" type = "text" placeholder="Your model">
+
+    <h2>Enter your mark:</h2>
+    <input id = "mark" type = "text" placeholder="Your mark">
+
+    <h2>Enter your VIN:</h2>
+    <input id = "VIN" type = "text" placeholder="Your VIN">
+
+    <h2>Enter your color:</h2>
+    <input id = "color" type = "text" placeholder="Your color">
+
+    <button onclick="send()">Send</button>
+
+    <p id = "label">Result</p>
+
+    <script>
+        function send()
+        {
+            const power = document.getElementById("power").value;
+            const model = document.getElementById("model").value;
+            const mark = document.getElementById("mark").value;
+            const VIN = document.getElementById("VIN").value;
+            const color = document.getElementById("color").value;
+            const params = "power=" + encodeURIComponent(power) + "&model=" + encodeURIComponent(model) + "&mark=" + encodeURIComponent(mark) + "&VIN=" + encodeURIComponent(VIN) + "&color=" + encodeURIComponent(color);
+
+            fetch("/process",{
+                method:"POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body : params
+            }).then(resp => resp.text())
+            .then(text => {
+                document.getElementById("label").innerText = text;
+            })
+        }
+    </script>
+</body>
+</html>
